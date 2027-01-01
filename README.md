@@ -1,5 +1,26 @@
 # Filesystem-Xenix-V7
 
+## Offline engineering handbook
+
+The [V7-derived XENIX handbook](docs/Xenix-V7.pdf) explores **Early TRS and Altos profiles**. Its 52 pages include a worked image, annotated source, field tables, I/O traces, recovery exercises and a linked index.
+
+This documentation-only package installs `/System/Resources/Documentation/Filesystem-Xenix-V7.pdf`. The exercise selects the historical profile in the shared System V family source. There is no standalone module in this release.
+
+Save the original PDF and extract the attached `workshop.zip`. With the Linux development tools listed in the lab, run these commands from the checkout root using a fresh study directory.
+
+```sh
+mkdir study
+pdfdetach -save 1 -o study/workshop.zip docs/Xenix-V7.pdf
+cd study
+unzip -q workshop.zip
+sh run.sh
+cmp fresh.img empty.img
+python3 construct.py example
+cmp example.img specimen.img
+```
+
+The independent Python formatter calculates the empty image from geometry alone. The placement exercise also builds the example directly from recorded sector contents. The separate compiled exercise calculates the layout through the formatter. Both work on new regular files without network access. See `START.txt` and `ORIGIN` in the attachment for prerequisites and source revisions.
+
 ## Mandatory original operating-system compatibility
 
 **Modern implementation; original filesystem behaviour; complete native compatibility.** This is a binding engineering requirement for this provider, not a claim that qualification is already complete.
@@ -31,7 +52,7 @@ The extraction starting point is [SysV-R4: native/filesystems/sysv/sysv.c](https
 
 ## 4. Build and release policy
 
-The intended release is a portable amd64 DEB and CPU-native source-first RUN; GitHub supplies the automatic source archive. Installation paths, technical documentation and build commands must be documented from the actual implementation once present. No package or BOOT support is currently asserted.
+The intended release is a portable amd64 DEB and CPU-native source-first RUN; GitHub supplies the automatic source archive. Installation paths, technical documentation and build commands must be documented from the actual implementation once present. The documentation package is independent of the proposed driver and BOOT qualification.
 
 ## Technical reference
 

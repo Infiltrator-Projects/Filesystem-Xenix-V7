@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+name: Verify and release the offline handbook
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  handbook:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Install build and PDF inspection tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends build-essential binutils dpkg-dev python3 unzip poppler-utils
+      - name: Compare two formatters, reopen the test file and verify the DEB contents
+        run: sh scripts/package-handbook.sh
+      - name: Publish the verified handbook without a runtime driver
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(cat VERSION)
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          if gh release view "v$version" >/dev/null 2>&1; then
+            test "$(git ls-remote origin "refs/tags/v$version" | cut -f1)" = "$GITHUB_SHA"
+            exit 0
+          fi
+          gh release create "v$version" --target "$GITHUB_SHA" \
+            --title "V7-derived XENIX handbook $version" \
+            --notes "Documentation only. Includes an independent example formatter, the historical System V family source and a verification lab. This package installs no driver." \
+            dist/*.deb docs/Xenix-V7.pdf
