@@ -25,7 +25,7 @@ pdfdetach -save 1 -o "$work/workshop.zip" "$doc"
     cmp example.img specimen.img
 )
 pkg=infiltrator-manual-xenix-v7
-path=System/Resources/Manuals/Filesystems/Xenix V7.pdf
+path="System/Resources/Manuals/Filesystems/Xenix V7.pdf"
 mkdir -p "$work/root/DEBIAN" dist
 install -Dm644 "$doc" "$work/root/$path"
 cat > "$work/root/DEBIAN/control" <<EOF
