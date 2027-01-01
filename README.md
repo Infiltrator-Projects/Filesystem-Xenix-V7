@@ -4,7 +4,7 @@
 
 The [V7-derived XENIX handbook](docs/Xenix-V7.pdf) explores **Early TRS and Altos profiles**. Its 52 pages include a worked image, annotated source, field tables, I/O traces, recovery exercises and a linked index.
 
-This documentation-only package installs `/System/Resources/Documentation/Filesystem-Xenix-V7.pdf`. The exercise selects the historical profile in the shared System V family source. There is no standalone module in this release.
+This documentation-only package installs `/System/Resources/Manuals/Filesystems/Xenix V7.pdf`. The exercise selects the historical profile in the shared System V family source. There is no standalone module in this release.
 
 Save the original PDF and extract the attached `workshop.zip`. With the Linux development tools listed in the lab, run these commands from the checkout root using a fresh study directory.
 
